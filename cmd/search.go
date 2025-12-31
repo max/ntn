@@ -34,9 +34,10 @@ var searchCmd = &cobra.Command{
 			PageSize: limit,
 		}
 
-		if filterType == "page" {
+		switch filterType {
+		case "page":
 			req.Filter = models.NewPageFilter()
-		} else if filterType == "database" {
+		case "database":
 			req.Filter = models.NewDatabaseFilter()
 		}
 
@@ -65,12 +66,13 @@ var searchCmd = &cobra.Command{
 			}
 
 			title := ""
-			if base.Object == "page" {
+			switch base.Object {
+			case "page":
 				var page models.Page
 				if err := json.Unmarshal(raw, &page); err == nil {
 					title = page.Title()
 				}
-			} else if base.Object == "database" {
+			case "database":
 				var db models.Database
 				if err := json.Unmarshal(raw, &db); err == nil {
 					title = db.GetTitle()
