@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/mschoening/not/internal/client"
-	"github.com/mschoening/not/internal/models"
+	"github.com/mschoening/ntn/internal/client"
+	"github.com/mschoening/ntn/internal/models"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 )
@@ -102,16 +102,16 @@ var blocksAppendCmd = &cobra.Command{
 
 Examples:
   # Append a paragraph
-  not blocks append <page-id> --paragraph "Hello, world!"
+  ntn blocks append <page-id> --paragraph "Hello, world!"
 
   # Append a heading
-  not blocks append <page-id> --h1 "My Heading"
+  ntn blocks append <page-id> --h1 "My Heading"
 
   # Append a to-do
-  not blocks append <page-id> --todo "Task item"
+  ntn blocks append <page-id> --todo "Task item"
 
   # Append a code block
-  not blocks append <page-id> --code "fmt.Println(\"hi\")" --lang go`,
+  ntn blocks append <page-id> --code "fmt.Println(\"hi\")" --lang go`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		c := client.New(viper.GetString("api_token"))

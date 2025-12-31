@@ -14,8 +14,8 @@ import (
 
 var configCmd = &cobra.Command{
 	Use:   "config",
-	Short: "Manage not configuration",
-	Long:  `View and modify not configuration settings.`,
+	Short: "Manage ntn configuration",
+	Long:  `View and modify ntn configuration settings.`,
 }
 
 var configGetCmd = &cobra.Command{
@@ -27,7 +27,7 @@ var configGetCmd = &cobra.Command{
 		if len(args) == 0 {
 			settings := viper.AllSettings()
 			if len(settings) == 0 {
-				fmt.Println("No configuration set. Run 'not config init' to set up.")
+				fmt.Println("No configuration set. Run 'ntn config init' to set up.")
 				return
 			}
 			for k, v := range settings {
@@ -67,7 +67,7 @@ var configSetCmd = &cobra.Command{
 var configInitCmd = &cobra.Command{
 	Use:   "init",
 	Short: "Initialize configuration interactively",
-	Long:  `Set up not configuration interactively.`,
+	Long:  `Set up ntn configuration interactively.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		reader := bufio.NewReader(os.Stdin)
 
@@ -87,7 +87,7 @@ var configInitCmd = &cobra.Command{
 			return err
 		}
 
-		fmt.Println("Configuration saved to ~/.not.yaml")
+		fmt.Println("Configuration saved to ~/.ntn.yaml")
 		return nil
 	},
 }
@@ -105,7 +105,7 @@ func writeConfig() error {
 		return err
 	}
 
-	configPath := filepath.Join(home, ".not.yaml")
+	configPath := filepath.Join(home, ".ntn.yaml")
 
 	settings := viper.AllSettings()
 	data, err := yaml.Marshal(settings)

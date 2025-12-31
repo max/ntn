@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mschoening/not/internal/client"
-	"github.com/mschoening/not/internal/models"
+	"github.com/mschoening/ntn/internal/client"
+	"github.com/mschoening/ntn/internal/models"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 )
@@ -62,10 +62,10 @@ var pagesCreateCmd = &cobra.Command{
 
 Examples:
   # Create a page under another page
-  not pages create --parent-page <page-id> --title "My New Page"
+  ntn pages create --parent-page <page-id> --title "My New Page"
 
   # Create a page in a database
-  not pages create --parent-db <database-id> --title "New Entry"`,
+  ntn pages create --parent-db <database-id> --title "New Entry"`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		c := client.New(viper.GetString("api_token"))
 
@@ -116,7 +116,7 @@ var pagesUpdateCmd = &cobra.Command{
 
 Examples:
   # Update title
-  not pages update <page-id> --title "New Title"`,
+  ntn pages update <page-id> --title "New Title"`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		c := client.New(viper.GetString("api_token"))

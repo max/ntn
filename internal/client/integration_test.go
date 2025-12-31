@@ -7,20 +7,20 @@ import (
 	"os"
 	"testing"
 
-	"github.com/mschoening/not/internal/models"
+	"github.com/mschoening/ntn/internal/models"
 )
 
 // Integration tests require:
-// - NOT_API_TOKEN environment variable set
-// - NOT_TEST_PAGE_ID for page tests (optional)
-// - NOT_TEST_DATABASE_ID for database tests (optional)
+// - NTN_API_TOKEN environment variable set
+// - NTN_TEST_PAGE_ID for page tests (optional)
+// - NTN_TEST_DATABASE_ID for database tests (optional)
 //
 // Run with: go test -tags=integration -v ./internal/client/
 
 func getTestClient(t *testing.T) *Client {
-	token := os.Getenv("NOT_API_TOKEN")
+	token := os.Getenv("NTN_API_TOKEN")
 	if token == "" {
-		t.Skip("NOT_API_TOKEN not set, skipping integration test")
+		t.Skip("NTN_API_TOKEN not set, skipping integration test")
 	}
 	return New(token)
 }
@@ -99,9 +99,9 @@ func TestIntegration_SearchDatabases(t *testing.T) {
 func TestIntegration_GetPage(t *testing.T) {
 	client := getTestClient(t)
 
-	pageID := os.Getenv("NOT_TEST_PAGE_ID")
+	pageID := os.Getenv("NTN_TEST_PAGE_ID")
 	if pageID == "" {
-		t.Skip("NOT_TEST_PAGE_ID not set")
+		t.Skip("NTN_TEST_PAGE_ID not set")
 	}
 
 	page, err := client.GetPage(pageID)
@@ -124,9 +124,9 @@ func TestIntegration_GetPage(t *testing.T) {
 func TestIntegration_GetBlockChildren(t *testing.T) {
 	client := getTestClient(t)
 
-	pageID := os.Getenv("NOT_TEST_PAGE_ID")
+	pageID := os.Getenv("NTN_TEST_PAGE_ID")
 	if pageID == "" {
-		t.Skip("NOT_TEST_PAGE_ID not set")
+		t.Skip("NTN_TEST_PAGE_ID not set")
 	}
 
 	blocks, err := client.GetBlockChildrenAll(pageID)
@@ -147,9 +147,9 @@ func TestIntegration_GetBlockChildren(t *testing.T) {
 func TestIntegration_GetDatabase(t *testing.T) {
 	client := getTestClient(t)
 
-	dbID := os.Getenv("NOT_TEST_DATABASE_ID")
+	dbID := os.Getenv("NTN_TEST_DATABASE_ID")
 	if dbID == "" {
-		t.Skip("NOT_TEST_DATABASE_ID not set")
+		t.Skip("NTN_TEST_DATABASE_ID not set")
 	}
 
 	db, err := client.GetDatabase(dbID)
@@ -171,9 +171,9 @@ func TestIntegration_GetDatabase(t *testing.T) {
 func TestIntegration_QueryDatabase(t *testing.T) {
 	client := getTestClient(t)
 
-	dbID := os.Getenv("NOT_TEST_DATABASE_ID")
+	dbID := os.Getenv("NTN_TEST_DATABASE_ID")
 	if dbID == "" {
-		t.Skip("NOT_TEST_DATABASE_ID not set")
+		t.Skip("NTN_TEST_DATABASE_ID not set")
 	}
 
 	req := &models.DatabaseQueryRequest{
@@ -197,9 +197,9 @@ func TestIntegration_QueryDatabase(t *testing.T) {
 func TestIntegration_CreateAndDeletePage(t *testing.T) {
 	client := getTestClient(t)
 
-	parentPageID := os.Getenv("NOT_TEST_PAGE_ID")
+	parentPageID := os.Getenv("NTN_TEST_PAGE_ID")
 	if parentPageID == "" {
-		t.Skip("NOT_TEST_PAGE_ID not set")
+		t.Skip("NTN_TEST_PAGE_ID not set")
 	}
 
 	// Create a test page
@@ -248,9 +248,9 @@ func TestIntegration_CreateAndDeletePage(t *testing.T) {
 func TestIntegration_AppendBlocks(t *testing.T) {
 	client := getTestClient(t)
 
-	parentPageID := os.Getenv("NOT_TEST_PAGE_ID")
+	parentPageID := os.Getenv("NTN_TEST_PAGE_ID")
 	if parentPageID == "" {
-		t.Skip("NOT_TEST_PAGE_ID not set")
+		t.Skip("NTN_TEST_PAGE_ID not set")
 	}
 
 	// First create a test page to append to
@@ -304,9 +304,9 @@ func TestIntegration_AppendBlocks(t *testing.T) {
 func TestIntegration_DatabaseAddRow(t *testing.T) {
 	client := getTestClient(t)
 
-	dbID := os.Getenv("NOT_TEST_DATABASE_ID")
+	dbID := os.Getenv("NTN_TEST_DATABASE_ID")
 	if dbID == "" {
-		t.Skip("NOT_TEST_DATABASE_ID not set")
+		t.Skip("NTN_TEST_DATABASE_ID not set")
 	}
 
 	// Create a new row in the database

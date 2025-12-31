@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**not** is a CLI for the Notion API written in Go. It provides full CRUD operations for Notion workspaces including users, pages, databases, blocks, and search functionality.
+**ntn** is a CLI for the Notion API written in Go. It provides full CRUD operations for Notion workspaces including users, pages, databases, blocks, and search functionality.
 
 ## Build & Test Commands
 
@@ -48,9 +48,9 @@ internal/output/ → Output formatting utilities
 
 ### Configuration Priority
 
-Environment variables (`NOT_*` prefix) → `.env` file → `~/.not.yaml` → command-line flags
+Environment variables (`NTN_*` prefix) → `.env` file → `~/.ntn.yaml` → command-line flags
 
-API token is stored as `api_token` in config or `NOT_API_TOKEN` env var.
+API token is stored as `api_token` in config or `NTN_API_TOKEN` env var.
 
 ## Key Patterns
 

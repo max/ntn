@@ -4,7 +4,7 @@ import (
 	"net/url"
 	"strconv"
 
-	"github.com/mschoening/not/internal/models"
+	"github.com/mschoening/ntn/internal/models"
 )
 
 // GetBlock retrieves a block by ID

@@ -21,7 +21,7 @@ THE SOFTWARE.
 */
 package main
 
-import "github.com/mschoening/not/cmd"
+import "github.com/mschoening/ntn/cmd"
 
 func main() {
 	cmd.Execute()

@@ -31,7 +31,7 @@ func New(apiToken string) *Client {
 }
 
 // ErrMissingToken is returned when the API token is empty
-var ErrMissingToken = fmt.Errorf("API token is required: set NOT_API_TOKEN environment variable or configure in ~/.not.yaml")
+var ErrMissingToken = fmt.Errorf("API token is required: set NTN_API_TOKEN environment variable or configure in ~/.ntn.yaml")
 
 func (c *Client) do(method, path string, body any, result any) error {
 	if c.apiToken == "" {

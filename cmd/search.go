@@ -6,8 +6,8 @@ import (
 	"os"
 	"text/tabwriter"
 
-	"github.com/mschoening/not/internal/client"
-	"github.com/mschoening/not/internal/models"
+	"github.com/mschoening/ntn/internal/client"
+	"github.com/mschoening/ntn/internal/models"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 )

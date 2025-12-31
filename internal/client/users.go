@@ -1,6 +1,6 @@
 package client
 
-import "github.com/mschoening/not/internal/models"
+import "github.com/mschoening/ntn/internal/models"
 
 func (c *Client) ListUsers() (*models.UsersListResponse, error) {
 	var resp models.UsersListResponse

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/mschoening/not/internal/client"
-	"github.com/mschoening/not/internal/models"
+	"github.com/mschoening/ntn/internal/client"
+	"github.com/mschoening/ntn/internal/models"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 )
@@ -98,13 +98,13 @@ var dbQueryCmd = &cobra.Command{
 
 Examples:
   # Query all entries
-  not db query <database-id>
+  ntn db query <database-id>
 
   # Query with JSON filter
-  not db query <database-id> --filter '{"property":"Status","select":{"equals":"Done"}}'
+  ntn db query <database-id> --filter '{"property":"Status","select":{"equals":"Done"}}'
 
   # Sort by a property
-  not db query <database-id> --sort "Created" --order desc`,
+  ntn db query <database-id> --sort "Created" --order desc`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		c := client.New(viper.GetString("api_token"))
@@ -212,10 +212,10 @@ var dbAddCmd = &cobra.Command{
 
 Examples:
   # Add with title only
-  not db add <database-id> --title "New Item"
+  ntn db add <database-id> --title "New Item"
 
   # Add with properties as JSON
-  not db add <database-id> --props '{"Name":{"title":[{"text":{"content":"Item"}}]}}'`,
+  ntn db add <database-id> --props '{"Name":{"title":[{"text":{"content":"Item"}}]}}'`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		c := client.New(viper.GetString("api_token"))

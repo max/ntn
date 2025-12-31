@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/mschoening/not/internal/models"
+	"github.com/mschoening/ntn/internal/models"
 )
 
 func TestClientHeaders(t *testing.T) {

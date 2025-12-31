@@ -33,14 +33,14 @@ var cfgFile string
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
-	Use:   "not",
+	Use:   "ntn",
 	Short: "A CLI for interacting with Notion",
-	Long: `not is a command-line interface for Notion.
+	Long: `ntn is a command-line interface for Notion.
 
 It allows you to interact with your Notion workspace directly from the terminal,
 including managing pages, databases, and blocks.
 
-Configure your Notion API token in ~/.not.yaml or via the NOT_API_TOKEN environment variable.`,
+Configure your Notion API token in ~/.ntn.yaml or via the NTN_API_TOKEN environment variable.`,
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
@@ -59,10 +59,10 @@ func init() {
 	// Cobra supports persistent flags, which, if defined here,
 	// will be global for your application.
 
-	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.not.yaml)")
+	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file (default is $HOME/.ntn.yaml)")
 
-	// Bind environment variables with NOT_ prefix
-	viper.SetEnvPrefix("NOT")
+	// Bind environment variables with NTN_ prefix
+	viper.SetEnvPrefix("NTN")
 	viper.BindEnv("api_token")
 }
 
@@ -76,10 +76,10 @@ func initConfig() {
 		home, err := os.UserHomeDir()
 		cobra.CheckErr(err)
 
-		// Search config in home directory with name ".not" (without extension).
+		// Search config in home directory with name ".ntn" (without extension).
 		viper.AddConfigPath(home)
 		viper.SetConfigType("yaml")
-		viper.SetConfigName(".not")
+		viper.SetConfigName(".ntn")
 	}
 
 	viper.AutomaticEnv() // read in environment variables that match

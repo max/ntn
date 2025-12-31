@@ -1,4 +1,4 @@
-module github.com/mschoening/not
+module github.com/mschoening/ntn
 
 go 1.25.5
 

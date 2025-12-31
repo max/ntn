@@ -1,6 +1,6 @@
 package client
 
-import "github.com/mschoening/not/internal/models"
+import "github.com/mschoening/ntn/internal/models"
 
 func (c *Client) Search(req *models.SearchRequest) (*models.SearchResponse, error) {
 	var resp models.SearchResponse

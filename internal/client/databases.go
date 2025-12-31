@@ -1,6 +1,6 @@
 package client
 
-import "github.com/mschoening/not/internal/models"
+import "github.com/mschoening/ntn/internal/models"
 
 // GetDatabase retrieves a database by ID
 func (c *Client) GetDatabase(databaseID string) (*models.Database, error) {

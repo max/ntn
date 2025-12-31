@@ -1,6 +1,6 @@
 package client
 
-import "github.com/mschoening/not/internal/models"
+import "github.com/mschoening/ntn/internal/models"
 
 // GetPage retrieves a page by ID
 func (c *Client) GetPage(pageID string) (*models.Page, error) {
